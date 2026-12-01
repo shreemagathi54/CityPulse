@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>CityPulse E2E</title></head>
+<body>
+<!-- Frontend-to-backend integration test. Loads the real app in an iframe, drives
+     the real UI controls against the running C++ backend, and reports results in
+     #out and in document.title ("E2E DONE pass=N fail=M"). Run tests/run_e2e.ps1. -->
+<pre id="out">RUNNING</pre>
+<iframe id="f" style="width:1600px;height:1200px;border:0"></iframe>
+<script>
+// Point the app at the server that served this page.
+document.getElementById("f").src = "../index.html?api=" + encodeURIComponent(location.origin) + "#dashboard";
+const out = [];
+const log = (ok, name, extra) => out.push(`${ok ? "PASS" : "FAIL"}  ${name}${extra ? "  -- " + extra : ""}`);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function wait(fn, ms = 8000) {
+  const t0 = Date.now();
+  while (Date.now() - t0 < ms) { try { if (fn()) return true; } catch (e) {} await sleep(50); }
+  return false;
+}
+function overlaps(doc) {
+  const rects = [...doc.querySelectorAll(".loc-icon:not(.label-hidden) .loc-label")].map(e => e.getBoundingClientRect()).filter(r => r.width);
+  let n = 0;
+  for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) {
+    const a = rects[i], b = rects[j];
+    if (!(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom)) n++;
+  }
+  return { n, count: rects.length };
+}
+
+window.onload = async () => {
+  const w = document.getElementById("f").contentWindow;
+  const errors = [];
+  w.addEventListener("error", e => errors.push(e.message));
+  w.addEventListener("unhandledrejection", e => errors.push(String(e.reason)));
+  try {
+    const d = w.document, App = () => w.eval("App"), $ = id => d.getElementById(id);
+    const minutes = m => w.eval("TrafficMap").minutes(m);
+    const click = el => el.dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+    const setSel = (id, v) => { $(id).value = v; $(id).dispatchEvent(new w.Event("change", { bubbles: true })); };
+    const radio = (name, v) => click(d.querySelector(`input[name=${name}][value=${v}]`));
+    const submit = () => $("planner-form").requestSubmit();
+    const routeIdle = () => !$("btn-find").classList.contains("is-loading");
+
+    log(await wait(() => App().connected && App().routeData, 15000), "boots, loads backend data, computes default route");
+    log($("engine-chip").textContent.includes("C++ engine"), "header shows C++ engine", $("engine-chip").textContent.trim());
+    log($("m-locations").textContent === "34", "metric: locations from /api/locations", $("m-locations").textContent);
+    log($("m-roads").textContent === "47", "metric: roads from /api/roads", $("m-roads").textContent);
+    log(!$("sel-road") && !$("sel-signal") && !$("btn-reset"), "traffic scenario, signal queue and reset controls are gone");
+
+    const tiles = [...d.querySelectorAll(".leaflet-tile")].map(t => t.src);
+    log(tiles.length > 0 && tiles.every(s => s.includes("tile.openstreetmap.org")), "OSM basemap tiles", tiles.length + " tiles");
+    log(d.querySelectorAll(".leaflet-control-attribution").length === 1 &&
+        d.querySelector(".leaflet-control-attribution").textContent.includes("OpenStreetMap"), "single map attribution");
+    log(Object.keys(App().map.roadLines).length === 47, "47 road polylines drawn from backend geometry");
+
+    // Planner validation
+    setSel("sel-from", "gandhipuram"); setSel("sel-to", "gandhipuram");
+    log(!$("planner-error").hidden && /different/.test($("planner-error").textContent), "identical endpoints rejected");
+    setSel("sel-from", "");
+    log(/origin/i.test($("planner-error").textContent), "missing origin rejected");
+
+    // Fastest route with alternative
+    setSel("sel-from", "gandhipuram"); setSel("sel-to", "coimbatore_airport"); radio("mode", "fastest"); submit();
+    log(await wait(() => routeIdle() && App().routeData.destination === "coimbatore_airport"), "route Gandhipuram -> Airport");
+    const fast = App().routeData;
+    log(fast.recommended.geometry.length > 50 && App().map.routes.selected.geometry === fast.recommended.geometry,
+        "map draws the backend's route coordinates", fast.recommended.geometry.length + " pts");
+    log(fast.alternative && d.querySelectorAll(".route-option").length === 2, "alternative offered",
+        fast.recommended.pathNames.join(">") + " | " + (fast.alternative && fast.alternative.pathNames.join(">")));
+    log(/km\/h/.test($("route-detail").textContent) && /Segments/.test($("route-detail").textContent), "details: speed and segments");
+    click(d.querySelector('.route-option[data-route="alternative"]'));
+    await sleep(100);
+    log(App().selectedRouteId === "alternative" && App().map.routes.selected.id === "alternative" &&
+        $("m-eta").textContent === minutes(fast.alternative.durationMinutes), "selecting alternative updates map and ETA");
+
+    // Shortest uses a different weight function
+    radio("mode", "shortest"); submit();
+    await wait(() => routeIdle() && App().routeData.mode === "shortest");
+    const shortest = App().routeData;
+    log(shortest.mode === "shortest" && shortest.recommended.distanceKm <= fast.recommended.distanceKm &&
+        d.querySelector(".route-option .badge").textContent === "Shortest", "shortest mode", shortest.recommended.distanceKm + " km vs fastest " + fast.recommended.distanceKm + " km");
+    radio("mode", "fastest"); submit();
+    await wait(() => routeIdle() && App().routeData.mode === "fastest");
+
+    // Swap
+    click($("btn-swap"));
+    log(await wait(() => routeIdle() && App().routeData.source === "coimbatore_airport"), "swap recomputes reversed route");
+    click($("btn-swap"));
+    await wait(() => routeIdle() && App().routeData.source === "gandhipuram");
+
+    // Segments table shows each road's congestion
+    const segRows = d.querySelectorAll("#seg-table tbody tr");
+    log(segRows.length === App().routeData.recommended.segmentCount && d.querySelector("#seg-table tbody .pill"), "segments table with congestion", segRows.length + " rows");
+
+    // Ambulance
+    radio("vehicle", "ambulance"); submit();
+    log(await wait(() => routeIdle() && App().routeData.vehicleType === "ambulance" && d.querySelector(".note-amb")),
+        "ambulance route with engine cost description");
+    radio("vehicle", "regular"); submit();
+    await wait(() => routeIdle() && App().routeData.vehicleType === "regular");
+
+    // Playback
+    click($("btn-play"));
+    await sleep(800);
+    log(App().map.vehicle.state === "playing" && App().map.vehicle.travelledKm > 0, "route playback moves the vehicle");
+    click($("btn-play"));
+
+    // Labels
+    let o = overlaps(d);
+    log(o.n === 0, "no overlapping map labels", o.count + " labels");
+
+    // Views
+    w.location.hash = "map"; await sleep(400);
+    log($("map").parentElement.id === "map-slot-full" && App().map.map.getSize().x === $("map").clientWidth, "Map tab shows the live map, resized");
+    w.location.hash = "analytics"; await sleep(500);
+    log(d.querySelectorAll("#an-corridors tbody tr").length === 9 && d.querySelectorAll("#an-events tbody tr").length >= 1, "analytics from backend data");
+    w.location.hash = "settings"; await sleep(200);
+    log(/C\+\+ routing engine/.test($("engine-info").textContent) && /Dijkstra/.test($("engine-info").textContent), "settings show engine info");
+    w.location.hash = "dashboard"; await sleep(300);
+
+    // Backend unreachable: clear error, no silent substitute
+    App().api.setBaseUrl("http://localhost:9");
+    await App().connect();
+    log(!$("app-banner").hidden && $("engine-chip").classList.contains("is-offline") && $("btn-find").disabled, "offline shows error and disables routing");
+    App().api.setBaseUrl(location.origin);
+    click($("btn-retry"));
+    log(await wait(() => App().connected && $("app-banner").hidden), "retry reconnects");
+  } catch (e) {
+    log(false, "harness exception", e.stack);
+  }
+  log(errors.length === 0, "no page errors", errors.join(" | "));
+  document.getElementById("out").textContent = out.join("\n") + "\nDONE";
+  const fails = out.filter(l => l.startsWith("FAIL"));
+  document.title = `E2E DONE pass=${out.length - fails.length} fail=${fails.length} :: ` + fails.join(" ;; ").slice(0, 800);
+};
+</script>
+</body></html>

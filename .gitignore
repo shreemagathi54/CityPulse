@@ -1,0 +1,9 @@
+# C++ build output
+backend/build/
+build/
+
+# Editor / OS
+.vs/
+*.swp
+Thumbs.db
+.DS_Store

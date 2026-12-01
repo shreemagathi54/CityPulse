@@ -1,0 +1,771 @@
+{
+    "_comment":  "CityPulse DEMONSTRATION road network (not every real Coimbatore road). Each road is a graph edge between two locations; its drawn geometry is the OSRM driving path between those points on OpenStreetMap data. Road names describe the corridor approximately. Coordinates verified against OpenStreetMap (Nominatim, ODbL). Run tools/build-network.ps1 to regenerate network.json.",
+    "region":  "Coimbatore District, Tamil Nadu, India",
+    "locations":  [
+                      {
+                          "id":  "gandhipuram",
+                          "name":  "Gandhipuram",
+                          "lat":  11.0183,
+                          "lng":  76.9678,
+                          "type":  "metro",
+                          "zone":  "Central",
+                          "tag":  "Central Bus Terminus \u0026 Commercial Core",
+                          "description":  "The primary transit epicenter of Coimbatore, housing SETC and intra-city bus stands, Cross Cut Road, and 100 Feet Road shopping avenues."
+                      },
+                      {
+                          "id":  "rs_puram",
+                          "name":  "RS Puram",
+                          "lat":  11.008,
+                          "lng":  76.9502,
+                          "type":  "hub",
+                          "zone":  "Central",
+                          "tag":  "DB Road Commercial \u0026 Dining Hub",
+                          "description":  "Upscale residential and commercial sector centered around Diwan Bahadur Road, Cowley Brown Road, and Gandhi Park."
+                      },
+                      {
+                          "id":  "race_course",
+                          "name":  "Race Course",
+                          "lat":  11.0011,
+                          "lng":  76.978,
+                          "type":  "hub",
+                          "zone":  "Central",
+                          "tag":  "Civic Promenade \u0026 Administrative Zone",
+                          "description":  "Prestigious circular promenade hosting Government Arts College, District Police Commissionerate, clubs, and modern walking track."
+                      },
+                      {
+                          "id":  "coimbatore_junction",
+                          "name":  "Coimbatore Junction",
+                          "lat":  10.9976,
+                          "lng":  76.9664,
+                          "type":  "transit",
+                          "zone":  "Central",
+                          "tag":  "Main Railway Station (CBE)",
+                          "description":  "Southern Railway\u0027s major A1-category junction station connecting Coimbatore across India, located near Goods Shed Road."
+                      },
+                      {
+                          "id":  "town_hall",
+                          "name":  "Town Hall",
+                          "lat":  10.9939,
+                          "lng":  76.9633,
+                          "type":  "hub",
+                          "zone":  "Central",
+                          "tag":  "Historic Heritage \u0026 Wholesale Center",
+                          "description":  "The historic city center featuring the Victoria Town Hall, Clock Tower, Raja Street, and wholesale commercial markets."
+                      },
+                      {
+                          "id":  "ukkadam",
+                          "name":  "Ukkadam",
+                          "lat":  10.9883,
+                          "lng":  76.9619,
+                          "type":  "transit",
+                          "zone":  "Central",
+                          "tag":  "Southern Bus Terminus \u0026 Lake Bypass",
+                          "description":  "Major bus terminus for Pollachi, Madurai, and Kerala buses; gateway to Ukkadam Big Lake and Valankulam flyovers."
+                      },
+                      {
+                          "id":  "hope_college",
+                          "name":  "Hope College",
+                          "lat":  11.0258,
+                          "lng":  77.0166,
+                          "type":  "hub",
+                          "zone":  "East",
+                          "tag":  "Avinashi Road Academic Junction",
+                          "description":  "Crucial intersection along Avinashi Road linking educational institutions, Peelamedu railway station, and textile mills."
+                      },
+                      {
+                          "id":  "peelamedu",
+                          "name":  "Peelamedu",
+                          "lat":  11.0278,
+                          "lng":  76.9986,
+                          "type":  "metro",
+                          "zone":  "East",
+                          "tag":  "Avinashi Express Corridor \u0026 PSG Tech",
+                          "description":  "Vibrant educational and industrial nexus on Avinashi Road hosting PSG Tech, Medical College, and TIDEL Park access."
+                      },
+                      {
+                          "id":  "coimbatore_airport",
+                          "name":  "Coimbatore Airport",
+                          "lat":  11.0298,
+                          "lng":  77.0434,
+                          "type":  "transit",
+                          "zone":  "East",
+                          "tag":  "International Airport (CJB)",
+                          "description":  "Coimbatore International Airport at Civil Aerodrome Post, linking domestic and international passenger and cargo flights."
+                      },
+                      {
+                          "id":  "singanallur",
+                          "name":  "Singanallur",
+                          "lat":  11.0023,
+                          "lng":  77.0291,
+                          "type":  "transit",
+                          "zone":  "East",
+                          "tag":  "Trichy Road Terminus \u0026 Boat House",
+                          "description":  "Busy southern passenger bus station on Trichy Road (NH81), hosting textile mills, industrial parks, and Singanallur Lake."
+                      },
+                      {
+                          "id":  "ramanathapuram",
+                          "name":  "Ramanathapuram",
+                          "lat":  10.9948,
+                          "lng":  76.9921,
+                          "type":  "hub",
+                          "zone":  "East",
+                          "tag":  "Trichy Road Commercial Sector",
+                          "description":  "High-density retail and residential node on Trichy Road, connecting Sungam bypass to Singanallur."
+                      },
+                      {
+                          "id":  "ondipudur",
+                          "name":  "Ondipudur",
+                          "lat":  11.004,
+                          "lng":  77.0493,
+                          "type":  "hub",
+                          "zone":  "East",
+                          "tag":  "Eastern Bus Depot \u0026 Flyover",
+                          "description":  "Eastern industrial corridor along Trichy Road featuring the large TNSTC bus depot and rail overbridge."
+                      },
+                      {
+                          "id":  "sulur",
+                          "name":  "Sulur",
+                          "lat":  11.0269,
+                          "lng":  77.1259,
+                          "type":  "town",
+                          "zone":  "East",
+                          "tag":  "Air Force Station \u0026 Eastern Gateway",
+                          "description":  "Strategic eastern suburb hosting Indian Air Force Station Sulur, textile weaving parks, and NH544 expressway junction."
+                      },
+                      {
+                          "id":  "saibaba_colony",
+                          "name":  "Saibaba Colony",
+                          "lat":  11.0243,
+                          "lng":  76.9448,
+                          "type":  "hub",
+                          "zone":  "North",
+                          "tag":  "NSR Road Commercial \u0026 MTP Rd Link",
+                          "description":  "Prime residential and retail belt with NSR Road, connecting Mettupalayam Road to Thadagam Road."
+                      },
+                      {
+                          "id":  "ganapathy",
+                          "name":  "Ganapathy",
+                          "lat":  11.0383,
+                          "lng":  76.9781,
+                          "type":  "hub",
+                          "zone":  "North",
+                          "tag":  "Sathy Road Industrial \u0026 Foundry Hub",
+                          "description":  "Bustling foundry, motor manufacturing, and commercial hub situated on Sathy Road (NH209)."
+                      },
+                      {
+                          "id":  "thudiyalur",
+                          "name":  "Thudiyalur",
+                          "lat":  11.0806,
+                          "lng":  76.9421,
+                          "type":  "transit",
+                          "zone":  "North",
+                          "tag":  "NH181 Northern Gateway",
+                          "description":  "Rapidly growing northern suburban junction linking Mettupalayam Road to the Saravanampatti ring corridor."
+                      },
+                      {
+                          "id":  "saravanampatti",
+                          "name":  "Saravanampatti",
+                          "lat":  11.075,
+                          "lng":  77.002,
+                          "type":  "metro",
+                          "zone":  "North",
+                          "tag":  "CHIL SEZ \u0026 Silicon IT Corridor",
+                          "description":  "Coimbatore\u0027s premier IT hub on Sathy Road, featuring CHIL SEZ, KGISL Campus, Cognizant, and major engineering universities."
+                      },
+                      {
+                          "id":  "periyanaickenpalayam",
+                          "name":  "Periyanaickenpalayam",
+                          "lat":  11.1524,
+                          "lng":  76.9443,
+                          "type":  "town",
+                          "zone":  "North",
+                          "tag":  "Northern Industrial \u0026 Ramakrishna Mission",
+                          "description":  "Suburban center on NH181 hosting heavy engineering manufacturing units, textile machinery, and Vidyalaya institutions."
+                      },
+                      {
+                          "id":  "karamadai",
+                          "name":  "Karamadai",
+                          "lat":  11.2393,
+                          "lng":  76.9601,
+                          "type":  "town",
+                          "zone":  "North",
+                          "tag":  "NH181 Northern Transit Hub",
+                          "description":  "Agricultural and transit town with historic Ranganathaswamy Temple, linking Coimbatore plains to the Nilgiri foothills."
+                      },
+                      {
+                          "id":  "mettupalayam",
+                          "name":  "Mettupalayam",
+                          "lat":  11.3059,
+                          "lng":  76.9357,
+                          "type":  "terminus",
+                          "zone":  "North",
+                          "tag":  "Nilgiris Gateway \u0026 Bhavani River",
+                          "description":  "Northern terminal city at the base of the Nilgiri mountains; origin point of the UNESCO Nilgiri Mountain Railway."
+                      },
+                      {
+                          "id":  "annur",
+                          "name":  "Annur",
+                          "lat":  11.233,
+                          "lng":  77.1035,
+                          "type":  "transit",
+                          "zone":  "North",
+                          "tag":  "Northeastern Bypass Interchange",
+                          "description":  "Strategic highway crossroads linking Coimbatore to Sathyamangalam, Avinashi, and Gobichettipalayam."
+                      },
+                      {
+                          "id":  "vadavalli",
+                          "name":  "Vadavalli",
+                          "lat":  11.0253,
+                          "lng":  76.9051,
+                          "type":  "hub",
+                          "zone":  "West",
+                          "tag":  "Western Residential \u0026 Foothills Zone",
+                          "description":  "Thriving western residential township situated along the scenic Marudhamalai Main Road."
+                      },
+                      {
+                          "id":  "marudhamalai",
+                          "name":  "Marudhamalai",
+                          "lat":  11.0466,
+                          "lng":  76.8517,
+                          "type":  "terminus",
+                          "zone":  "West",
+                          "tag":  "Subramanya Swamy Hill Temple",
+                          "description":  "Renowned 12th-century hill shrine located amidst the Western Ghats biosphere, terminus of Marudhamalai Road."
+                      },
+                      {
+                          "id":  "perur",
+                          "name":  "Perur",
+                          "lat":  10.9764,
+                          "lng":  76.9142,
+                          "type":  "hub",
+                          "zone":  "West",
+                          "tag":  "Pateeswarar Temple \u0026 Noyyal River",
+                          "description":  "Historic cultural town hosting the thousand-year-old Perur Pateeswarar Temple on the banks of Noyyal River."
+                      },
+                      {
+                          "id":  "thondamuthur",
+                          "name":  "Thondamuthur",
+                          "lat":  10.9915,
+                          "lng":  76.8429,
+                          "type":  "town",
+                          "zone":  "West",
+                          "tag":  "Siruvani Foothills \u0026 Agricultural Belt",
+                          "description":  "Western agricultural and plantation hub leading towards Siruvani Dam and Waterfalls in the Western Ghats."
+                      },
+                      {
+                          "id":  "kuniyamuthur",
+                          "name":  "Kuniyamuthur",
+                          "lat":  10.962,
+                          "lng":  76.953,
+                          "type":  "hub",
+                          "zone":  "South",
+                          "tag":  "Palakkad Road Gateway",
+                          "description":  "High-density transit node on the Palakkad Road corridor housing engineering colleges and suburban retail centers."
+                      },
+                      {
+                          "id":  "madukkarai",
+                          "name":  "Madukkarai",
+                          "lat":  10.9148,
+                          "lng":  76.9535,
+                          "type":  "transit",
+                          "zone":  "South",
+                          "tag":  "L\u0026T Bypass \u0026 Cement Hub",
+                          "description":  "Heavy industrial center hosting ACC Cement plant and the southern interchange of the L\u0026T Coimbatore Bypass."
+                      },
+                      {
+                          "id":  "kovaipudur",
+                          "name":  "Kovaipudur",
+                          "lat":  10.9454,
+                          "lng":  76.9393,
+                          "type":  "town",
+                          "zone":  "South",
+                          "tag":  "Little Ooty \u0026 Educational Township",
+                          "description":  "Cooler climate residential township nestled near the Palakkad Gap foothills, known for quiet residential avenues."
+                      },
+                      {
+                          "id":  "sundarapuram",
+                          "name":  "Sundarapuram",
+                          "lat":  10.9522,
+                          "lng":  76.9759,
+                          "type":  "hub",
+                          "zone":  "South",
+                          "tag":  "Pollachi Road Industrial Junction",
+                          "description":  "Manufacturing and foundry center on Pollachi Road (NH83), connecting Coimbatore city to the southern sub-districts."
+                      },
+                      {
+                          "id":  "kinathukadavu",
+                          "name":  "Kinathukadavu",
+                          "lat":  10.8221,
+                          "lng":  77.0179,
+                          "type":  "transit",
+                          "zone":  "South",
+                          "tag":  "NH83 4-Lane Express Corridor",
+                          "description":  "Crucial midpoint 4-lane junction between Coimbatore city and Pollachi on the recently upgraded NH83."
+                      },
+                      {
+                          "id":  "pollachi",
+                          "name":  "Pollachi",
+                          "lat":  10.6588,
+                          "lng":  77.0087,
+                          "type":  "metro",
+                          "zone":  "South",
+                          "tag":  "Southern Metropolis \u0026 Coconut Market",
+                          "description":  "Major sub-district city, agricultural trading capital for coconuts, jaggery, and gateway to Topslip and Parambikulam."
+                      },
+                      {
+                          "id":  "anaimalai",
+                          "name":  "Anaimalai",
+                          "lat":  10.5823,
+                          "lng":  76.9343,
+                          "type":  "town",
+                          "zone":  "South",
+                          "tag":  "Tiger Reserve Foothills \u0026 Temple",
+                          "description":  "Foothill town near Masaniamman Temple and the gateway to Anaimalai Tiger Reserve (ATR)."
+                      },
+                      {
+                          "id":  "aliyar",
+                          "name":  "Aliyar",
+                          "lat":  10.4827,
+                          "lng":  76.9659,
+                          "type":  "transit",
+                          "zone":  "South",
+                          "tag":  "Aliyar Dam \u0026 Valparai Ghat Checkpoint",
+                          "description":  "Scenic reservoir, park, and official forest checkpoint starting the 40 hairpin bends to Valparai."
+                      },
+                      {
+                          "id":  "valparai",
+                          "name":  "Valparai",
+                          "lat":  10.328,
+                          "lng":  76.9557,
+                          "type":  "terminus",
+                          "zone":  "South",
+                          "tag":  "High Range Hill Station (3,500 ft)",
+                          "description":  "Sprawling tea plantation hill resort in the Anaimalai Hills, accessed via 40 treacherous hairpin bends with scenic vistas."
+                      }
+                  ],
+    "roads":  [
+                  {
+                      "id":  "CBE-AVN-1",
+                      "name":  "Avinashi Rd (Gandhipuram - Race Course)",
+                      "category":  "arterial",
+                      "from":  "gandhipuram",
+                      "to":  "race_course",
+                      "freeFlowSpeedKmh":  26,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-AVN-2",
+                      "name":  "Avinashi Rd (Gandhipuram - Peelamedu)",
+                      "category":  "arterial",
+                      "from":  "gandhipuram",
+                      "to":  "peelamedu",
+                      "freeFlowSpeedKmh":  32,
+                      "condition":  "moderate"
+                  },
+                  {
+                      "id":  "CBE-AVN-3",
+                      "name":  "Avinashi Rd (Peelamedu - Hope College)",
+                      "category":  "arterial",
+                      "from":  "peelamedu",
+                      "to":  "hope_college",
+                      "freeFlowSpeedKmh":  30,
+                      "condition":  "high"
+                  },
+                  {
+                      "id":  "CBE-AVN-4",
+                      "name":  "Avinashi Rd (Hope College - Airport)",
+                      "category":  "arterial",
+                      "from":  "hope_college",
+                      "to":  "coimbatore_airport",
+                      "freeFlowSpeedKmh":  33,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-AVN-5",
+                      "name":  "NH 544 (Airport Junction - Sulur)",
+                      "category":  "national_highway",
+                      "from":  "coimbatore_airport",
+                      "to":  "sulur",
+                      "freeFlowSpeedKmh":  54,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-CTR-1",
+                      "name":  "Cross Cut Rd (Gandhipuram - RS Puram)",
+                      "category":  "arterial",
+                      "from":  "gandhipuram",
+                      "to":  "rs_puram",
+                      "freeFlowSpeedKmh":  24,
+                      "condition":  "moderate"
+                  },
+                  {
+                      "id":  "CBE-CTR-2",
+                      "name":  "State Bank Rd (Gandhipuram - Junction Station)",
+                      "category":  "arterial",
+                      "from":  "gandhipuram",
+                      "to":  "coimbatore_junction",
+                      "freeFlowSpeedKmh":  25,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-CTR-3",
+                      "name":  "Trichy Rd Link (Junction Station - Race Course)",
+                      "category":  "connector",
+                      "from":  "coimbatore_junction",
+                      "to":  "race_course",
+                      "freeFlowSpeedKmh":  27,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-CTR-4",
+                      "name":  "Big Bazaar St (Junction Station - Town Hall)",
+                      "category":  "arterial",
+                      "from":  "coimbatore_junction",
+                      "to":  "town_hall",
+                      "freeFlowSpeedKmh":  18,
+                      "condition":  "moderate"
+                  },
+                  {
+                      "id":  "CBE-CTR-5",
+                      "name":  "DB Road (RS Puram - Town Hall)",
+                      "category":  "arterial",
+                      "from":  "rs_puram",
+                      "to":  "town_hall",
+                      "freeFlowSpeedKmh":  25,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-CTR-6",
+                      "name":  "Oppanakara St (Town Hall - Ukkadam)",
+                      "category":  "arterial",
+                      "from":  "town_hall",
+                      "to":  "ukkadam",
+                      "freeFlowSpeedKmh":  22,
+                      "condition":  "high"
+                  },
+                  {
+                      "id":  "CBE-TRC-1",
+                      "name":  "Trichy Rd (Race Course - Ramanathapuram)",
+                      "category":  "arterial",
+                      "from":  "race_course",
+                      "to":  "ramanathapuram",
+                      "freeFlowSpeedKmh":  26,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-TRC-2",
+                      "name":  "Trichy Rd (Ramanathapuram - Singanallur)",
+                      "category":  "arterial",
+                      "from":  "ramanathapuram",
+                      "to":  "singanallur",
+                      "freeFlowSpeedKmh":  30,
+                      "condition":  "moderate"
+                  },
+                  {
+                      "id":  "CBE-TRC-3",
+                      "name":  "Trichy Rd (Singanallur - Ondipudur)",
+                      "category":  "arterial",
+                      "from":  "singanallur",
+                      "to":  "ondipudur",
+                      "freeFlowSpeedKmh":  33,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-TRC-4",
+                      "name":  "Trichy Rd (Ondipudur - Sulur)",
+                      "category":  "arterial",
+                      "from":  "ondipudur",
+                      "to":  "sulur",
+                      "freeFlowSpeedKmh":  45,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-TRC-5",
+                      "name":  "Sungam Lake Bypass (Ukkadam - Ramanathapuram)",
+                      "category":  "bypass",
+                      "from":  "ukkadam",
+                      "to":  "ramanathapuram",
+                      "freeFlowSpeedKmh":  32,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-TRC-6",
+                      "name":  "Kamarajar Rd (Singanallur - Hope College)",
+                      "category":  "arterial",
+                      "from":  "singanallur",
+                      "to":  "hope_college",
+                      "freeFlowSpeedKmh":  27,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-MTP-1",
+                      "name":  "Mettupalayam Rd (RS Puram - Saibaba Colony)",
+                      "category":  "arterial",
+                      "from":  "rs_puram",
+                      "to":  "saibaba_colony",
+                      "freeFlowSpeedKmh":  26,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-MTP-2",
+                      "name":  "100 Feet Rd (Gandhipuram - Saibaba Colony)",
+                      "category":  "arterial",
+                      "from":  "gandhipuram",
+                      "to":  "saibaba_colony",
+                      "freeFlowSpeedKmh":  26,
+                      "condition":  "moderate"
+                  },
+                  {
+                      "id":  "CBE-MTP-3",
+                      "name":  "NH 181 (Saibaba Colony - Thudiyalur)",
+                      "category":  "national_highway",
+                      "from":  "saibaba_colony",
+                      "to":  "thudiyalur",
+                      "freeFlowSpeedKmh":  37,
+                      "condition":  "moderate"
+                  },
+                  {
+                      "id":  "CBE-MTP-4",
+                      "name":  "NH 181 (Thudiyalur - Periyanaickenpalayam)",
+                      "category":  "national_highway",
+                      "from":  "thudiyalur",
+                      "to":  "periyanaickenpalayam",
+                      "freeFlowSpeedKmh":  41,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-MTP-5",
+                      "name":  "NH 181 (Periyanaickenpalayam - Karamadai)",
+                      "category":  "national_highway",
+                      "from":  "periyanaickenpalayam",
+                      "to":  "karamadai",
+                      "freeFlowSpeedKmh":  48,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-MTP-6",
+                      "name":  "NH 181 (Karamadai - Mettupalayam)",
+                      "category":  "national_highway",
+                      "from":  "karamadai",
+                      "to":  "mettupalayam",
+                      "freeFlowSpeedKmh":  45,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-STY-1",
+                      "name":  "Sathy Rd (Gandhipuram - Ganapathy)",
+                      "category":  "arterial",
+                      "from":  "gandhipuram",
+                      "to":  "ganapathy",
+                      "freeFlowSpeedKmh":  27,
+                      "condition":  "moderate"
+                  },
+                  {
+                      "id":  "CBE-STY-2",
+                      "name":  "Sathy Rd (Ganapathy - Saravanampatti)",
+                      "category":  "arterial",
+                      "from":  "ganapathy",
+                      "to":  "saravanampatti",
+                      "freeFlowSpeedKmh":  35,
+                      "condition":  "high"
+                  },
+                  {
+                      "id":  "CBE-STY-3",
+                      "name":  "NH 209 (Saravanampatti - Annur)",
+                      "category":  "national_highway",
+                      "from":  "saravanampatti",
+                      "to":  "annur",
+                      "freeFlowSpeedKmh":  52,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-STY-4",
+                      "name":  "SH 80 (Mettupalayam - Annur)",
+                      "category":  "state_highway",
+                      "from":  "mettupalayam",
+                      "to":  "annur",
+                      "freeFlowSpeedKmh":  50,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-RNG-1",
+                      "name":  "North Ring Link (Thudiyalur - Saravanampatti)",
+                      "category":  "bypass",
+                      "from":  "thudiyalur",
+                      "to":  "saravanampatti",
+                      "freeFlowSpeedKmh":  43,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-RNG-2",
+                      "name":  "Kalapatti Rd (Saravanampatti - Airport Junction)",
+                      "category":  "arterial",
+                      "from":  "saravanampatti",
+                      "to":  "coimbatore_airport",
+                      "freeFlowSpeedKmh":  39,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-RNG-3",
+                      "name":  "Peelamedu - Singanallur Link",
+                      "category":  "connector",
+                      "from":  "peelamedu",
+                      "to":  "singanallur",
+                      "freeFlowSpeedKmh":  32,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-WST-1",
+                      "name":  "Marudhamalai Rd (RS Puram - Vadavalli)",
+                      "category":  "arterial",
+                      "from":  "rs_puram",
+                      "to":  "vadavalli",
+                      "freeFlowSpeedKmh":  35,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-WST-2",
+                      "name":  "Marudhamalai Rd (Vadavalli - Marudhamalai Temple)",
+                      "category":  "arterial",
+                      "from":  "vadavalli",
+                      "to":  "marudhamalai",
+                      "freeFlowSpeedKmh":  37,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-WST-3",
+                      "name":  "Perur Main Rd (Ukkadam - Perur)",
+                      "category":  "arterial",
+                      "from":  "ukkadam",
+                      "to":  "perur",
+                      "freeFlowSpeedKmh":  37,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-WST-4",
+                      "name":  "Siruvani Rd (Perur - Thondamuthur)",
+                      "category":  "arterial",
+                      "from":  "perur",
+                      "to":  "thondamuthur",
+                      "freeFlowSpeedKmh":  42,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-WST-5",
+                      "name":  "Western Foothills Link (Vadavalli - Thondamuthur)",
+                      "category":  "connector",
+                      "from":  "vadavalli",
+                      "to":  "thondamuthur",
+                      "freeFlowSpeedKmh":  39,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-STH-1",
+                      "name":  "Palakkad Rd (Ukkadam - Kuniyamuthur)",
+                      "category":  "arterial",
+                      "from":  "ukkadam",
+                      "to":  "kuniyamuthur",
+                      "freeFlowSpeedKmh":  34,
+                      "condition":  "moderate"
+                  },
+                  {
+                      "id":  "CBE-STH-2",
+                      "name":  "Palakkad Rd (Kuniyamuthur - Madukkarai)",
+                      "category":  "arterial",
+                      "from":  "kuniyamuthur",
+                      "to":  "madukkarai",
+                      "freeFlowSpeedKmh":  41,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-STH-3",
+                      "name":  "Kovaipudur Link (Kuniyamuthur - Kovaipudur)",
+                      "category":  "connector",
+                      "from":  "kuniyamuthur",
+                      "to":  "kovaipudur",
+                      "freeFlowSpeedKmh":  38,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-STH-4",
+                      "name":  "Pollachi Rd (Ukkadam - Sundarapuram)",
+                      "category":  "arterial",
+                      "from":  "ukkadam",
+                      "to":  "sundarapuram",
+                      "freeFlowSpeedKmh":  36,
+                      "condition":  "moderate"
+                  },
+                  {
+                      "id":  "CBE-STH-5",
+                      "name":  "NH 83 4-Lane (Sundarapuram - Kinathukadavu)",
+                      "category":  "national_highway",
+                      "from":  "sundarapuram",
+                      "to":  "kinathukadavu",
+                      "freeFlowSpeedKmh":  54,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-STH-6",
+                      "name":  "NH 83 4-Lane (Kinathukadavu - Pollachi)",
+                      "category":  "national_highway",
+                      "from":  "kinathukadavu",
+                      "to":  "pollachi",
+                      "freeFlowSpeedKmh":  57,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-STH-7",
+                      "name":  "L\u0026T Bypass (Madukkarai - Kinathukadavu Bypass)",
+                      "category":  "bypass",
+                      "from":  "madukkarai",
+                      "to":  "kinathukadavu",
+                      "freeFlowSpeedKmh":  55,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-STH-8",
+                      "name":  "L\u0026T Bypass (Madukkarai - Singanallur)",
+                      "category":  "bypass",
+                      "from":  "madukkarai",
+                      "to":  "singanallur",
+                      "freeFlowSpeedKmh":  56,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-STH-9",
+                      "name":  "SH 19 (Sulur - Pollachi)",
+                      "category":  "state_highway",
+                      "from":  "sulur",
+                      "to":  "pollachi",
+                      "freeFlowSpeedKmh":  52,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-VLP-1",
+                      "name":  "SH 17 (Pollachi - Anaimalai)",
+                      "category":  "state_highway",
+                      "from":  "pollachi",
+                      "to":  "anaimalai",
+                      "freeFlowSpeedKmh":  51,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-VLP-2",
+                      "name":  "SH 114 (Anaimalai - Aliyar Dam)",
+                      "category":  "state_highway",
+                      "from":  "anaimalai",
+                      "to":  "aliyar",
+                      "freeFlowSpeedKmh":  51,
+                      "condition":  "low"
+                  },
+                  {
+                      "id":  "CBE-VLP-3",
+                      "name":  "Ghat Rd (Aliyar - Valparai / 40 Hairpin Bends)",
+                      "category":  "ghat_road",
+                      "from":  "aliyar",
+                      "to":  "valparai",
+                      "freeFlowSpeedKmh":  34,
+                      "condition":  "moderate"
+                  }
+              ]
+}
